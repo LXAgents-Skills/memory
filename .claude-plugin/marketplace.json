@@ -1,0 +1,13 @@
+{
+  "name": "lxagents-memory",
+  "owner": {
+    "name": "LXAgents"
+  },
+  "plugins": [
+    {
+      "name": "lxagents-memory",
+      "source": "./",
+      "description": "Always-on agent memory for any repository: keeps AGENTS.md and .agents/ docs, skills, state, history and decisions current in every task."
+    }
+  ]
+}
