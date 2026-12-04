@@ -44,6 +44,7 @@ The content of `skills/agents-memory/` is the source of truth for agent-doc conv
 ## Skills
 
 - [Validate the Plugin](.agents/skills/plugin/validate-plugin.md): check manifests, skills, and agent docs before committing
+- [Cut a Release](.agents/skills/release/cut-a-release.md): ship a new plugin version as the last task of a chain
 - [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): how this repository's agent docs are organized and kept current
 
 ## State and History
