@@ -30,3 +30,11 @@ Turns the empty repository into the `lxagents-memory` plugin, which ships the al
 - Added `AGENTS.md`, the state files, the history and decisions indexes, [[0001-memory-is-source-of-truth]], and [[maintain-agent-docs]].
 - Added `.gitignore` for `.agents/plans/` and eval workspaces.
 - Next: task 2 adds the skill itself.
+
+### Task 2 — feat/agents-memory-skill
+
+- Added `skills/agents-memory/` (SKILL.md, three references, three eval cases), `.claude-plugin/`, `hooks/`, `scripts/validate.sh`, and `README.md`.
+- Added [[agents-memory-skill]], [[plugin-layout]], [[validate-plugin]], [[0002-plugin-and-marketplace-layout]], and [[0003-always-on-session-start-hook]].
+- Verification: `./scripts/validate.sh` passed; `claude plugin validate .` passed with the missing-icon warning only.
+- The eval cases were written but not run in this task.
+- Next: task 3 releases 0.1.0.

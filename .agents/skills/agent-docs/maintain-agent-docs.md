@@ -41,4 +41,4 @@ Keeps `AGENTS.md` and `.agents/**` accurate after every change to this repositor
 2. While working, update the domain doc, skill, or state file that each change makes inaccurate.
 3. Record a significant technical choice as a new decision and add it to [[decisions-index]].
 4. At the end, write a history entry under `.agents/history/{YYYY}/{MM}/`, add it to the top of [[history-index]], and update the Last Change link in [[project-status]].
-5. Run `scripts/validate.sh` and fix every failure.
+5. Run [[validate-plugin]] and fix every failure.

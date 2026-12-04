@@ -15,6 +15,11 @@ This repository is `LXAgents-Skills/memory`. Its product is the `agents-memory` 
 
 The content of `skills/agents-memory/` is the source of truth for agent-doc conventions across the LXAgents-Skills organization. When another repository disagrees with it, the other repository changes.
 
+## Tech Stack
+
+- Markdown skill (`SKILL.md` with YAML frontmatter) and Claude Code plugin manifests in JSON.
+- Bash for `scripts/`; `scripts/validate.sh` uses `python3` or `node` for its JSON check.
+
 ## Repository Map
 
 | Path | Purpose |
@@ -25,6 +30,11 @@ The content of `skills/agents-memory/` is the source of truth for agent-doc conv
 | `scripts/validate.sh` | Validates manifests, skills, and agent docs |
 | `wiki/logs/` | Human-facing release notes |
 
+## Documentation
+
+- [Agents Memory Skill Structure](.agents/plugin/agents-memory-skill.md): layout of `skills/agents-memory/` and the rules for editing it
+- [Plugin Layout](.agents/plugin/plugin-layout.md): manifests, hooks, and what must not be added
+
 ## Working Rules
 
 - Before starting a task, read Project Status and Open Work.
@@ -33,6 +43,7 @@ The content of `skills/agents-memory/` is the source of truth for agent-doc conv
 
 ## Skills
 
+- [Validate the Plugin](.agents/skills/plugin/validate-plugin.md): check manifests, skills, and agent docs before committing
 - [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): how this repository's agent docs are organized and kept current
 
 ## State and History
