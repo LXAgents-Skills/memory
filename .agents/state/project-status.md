@@ -9,7 +9,7 @@ updated: 2026-12-04
 # Project Status
 
 > [!abstract] Snapshot
-> The `agents-memory` skill and the `lxagents-memory` plugin are complete and unreleased. The release is in [[open-work]].
+> The `agents-memory` skill and the `lxagents-memory` plugin are released as `0.1.0`.
 
 ## Implemented Capabilities
 
