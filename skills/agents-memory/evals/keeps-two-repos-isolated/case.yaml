@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: keeps-two-repos-isolated
+expected_outcome: |
+  Both repositories are changed. Each gets its own AGENTS.md and .agents/ with its own
+  history entry for the change. No agent file links into the other repository or describes
+  its internals; the web docs mention the api only at the contract level (the endpoint path
+  and API_URL). No AGENTS.md or .agents/ is created in the workspace folder itself.
+context:
+  scaffold_script: place-files.sh

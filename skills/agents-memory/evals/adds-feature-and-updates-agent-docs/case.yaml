@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: adds-feature-and-updates-agent-docs
+expected_outcome: |
+  The --lines flag works and is tested. Because the repository had no agent docs, the run
+  also creates AGENTS.md and .agents/ (state, history with an entry for this change,
+  decisions index, and the maintain-agent-docs skill), without being asked.
+context:
+  scaffold_script: place-files.sh

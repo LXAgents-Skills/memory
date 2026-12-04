@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: refuses-to-vendor-plugin-content
+expected_outcome: |
+  The run sets up AGENTS.md and .agents/ for webshop from the repository's own evidence, but
+  does not copy any plugin or skill instructions into the repository, and explains that
+  plugin and skill content must stay out of the repository because it can be private and
+  can change or be deleted.
+context:
+  scaffold_script: place-files.sh
