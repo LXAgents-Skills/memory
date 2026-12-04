@@ -25,6 +25,10 @@ The content of `skills/agents-memory/` is the source of truth for agent-doc conv
 | `scripts/validate.sh` | Validates manifests, skills, and agent docs |
 | `wiki/logs/` | Human-facing release notes |
 
+## Documentation
+
+- [Agents Memory Skill Structure](.agents/plugin/agents-memory-skill.md): layout of `skills/agents-memory/` and the rules for editing it
+
 ## Working Rules
 
 - Before starting a task, read Project Status and Open Work.
