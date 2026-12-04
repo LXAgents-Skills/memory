@@ -9,7 +9,25 @@ updated: 2026-12-04
 # Project Status
 
 > [!abstract] Snapshot
-> The repository holds only a README and a license. The agents-memory skill is being built; see [[open-work]].
+> The `agents-memory` skill and the `lxagents-memory` plugin are complete and unreleased. The release is in [[open-work]].
+
+## Implemented Capabilities
+
+- Agents-memory skill: complete, see [[agents-memory-skill]]
+- Always-on SessionStart hook: complete, see [[plugin-layout]]
+- Validation script: complete, see [[validate-plugin]]
+
+## Build and Test Health
+
+| Check | Command | Last Result | Verified |
+|-------|---------|-------------|----------|
+| Repository validator | `./scripts/validate.sh` | pass | 2026-12-04 |
+| Plugin validator | `claude plugin validate .` | pass, one warning (see [[known-issues]]) | 2026-12-04 |
+| Skill evals | `claude plugin eval . --scaffold` in `skills/agents-memory/` | not run | 2026-12-04 |
+
+## Versions and Environment
+
+- Plugin version `0.1.0`, pinned in `.claude-plugin/plugin.json`.
 
 ## Last Change
 

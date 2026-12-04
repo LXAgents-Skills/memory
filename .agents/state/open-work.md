@@ -10,4 +10,4 @@ updated: 2026-12-04
 
 ## In Progress
 
-- [ ] Build the agents-memory skill and release 0.1.0: task 1 of 3 done, evidence: [[2026-12-04-agents-memory-skill]]
+- [ ] Build the agents-memory skill and release 0.1.0: tasks 1 and 2 of 3 done, evidence: [[2026-12-04-agents-memory-skill]]
