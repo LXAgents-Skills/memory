@@ -19,9 +19,9 @@ Turns the empty repository into the `lxagents-memory` plugin, which ships the al
 
 | # | Task | Branch | PR |
 |---|------|--------|----|
-| 1 | Record the plan and bootstrap the agent docs | `plan/agents-memory` | |
-| 2 | Add the skill, plugin manifests, SessionStart hook, evals, and validator | `feat/agents-memory-skill` | |
-| 3 | Release 0.1.0 | `release/0.1.0` | |
+| 1 | Record the plan and bootstrap the agent docs | `plan/agents-memory` | #1 |
+| 2 | Add the skill, plugin manifests, SessionStart hook, evals, and validator | `feat/agents-memory-skill` | #2 |
+| 3 | Release 0.1.0 | `release/0.1.0` | #3 |
 
 ## Task Entries
 
@@ -38,3 +38,9 @@ Turns the empty repository into the `lxagents-memory` plugin, which ships the al
 - Verification: `./scripts/validate.sh` passed; `claude plugin validate .` passed with the missing-icon warning only.
 - The eval cases were written but not run in this task.
 - Next: task 3 releases 0.1.0.
+
+### Task 3 — release/0.1.0
+
+- Added `wiki/logs/0/1/0/CHANGELOG.md` and [[cut-a-release]]. Version `0.1.0` was already set in `.claude-plugin/plugin.json` by task 2.
+- Filled the PR column, removed the item from [[open-work]], and updated [[project-status]].
+- The record is closed.
