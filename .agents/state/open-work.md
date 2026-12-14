@@ -8,4 +8,4 @@ updated: 2026-12-14
 
 # Open Work
 
-No open work is recorded.
+- Agents memory split, release 0.1.2: [[2026-12-14-agents-memory-split]]
