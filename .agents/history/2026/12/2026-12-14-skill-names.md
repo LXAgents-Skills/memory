@@ -27,3 +27,8 @@ The owner saw the skills listed as `lxagents-memory:agents-memory-scope` and so 
 ### Task 1 — record
 
 Record written; open-work item added.
+
+### Task 2 — rename
+
+- `skills/agents-memory-{subject}/` moved to `skills/{subject}/` for scope, layout, frontmatter, writing-format, templates, maintenance, bootstrap, and verification; each `name` matches.
+- Every reference outside history and release notes uses the new names: skills, hooks, `AGENTS.md`, `README.md`, [[agents-memory-skill]] (which now states the naming rule), and [[plugin-layout]].

@@ -1,5 +1,5 @@
 ---
-name: agents-memory-templates
+name: templates
 description: Starting structures for AGENTS.md, domain docs, repository skills, state files, history entries and indexes, decisions, and the maintenance skill. Use this skill whenever you create one of those files, including the state and history updates every repository-changing task writes, even when the user never mentions agent docs.
 ---
 

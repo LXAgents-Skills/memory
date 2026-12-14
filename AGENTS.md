@@ -25,7 +25,7 @@ The content of `skills/agents-memory*/` is the source of truth for agent-doc con
 | Path | Purpose |
 |------|---------|
 | `skills/agents-memory/` | The entry skill: standing and core rules, routing, `evals/` |
-| `skills/agents-memory-{subject}/` | One skill per subject; some carry `references/` |
+| `skills/{subject}/` | One skill per subject; some carry `references/` |
 | `.claude-plugin/` | `plugin.json` and `marketplace.json` |
 | `hooks/` | SessionStart hook that makes the skill always-on |
 | `scripts/validate.sh` | Validates manifests, skills, and agent docs |
