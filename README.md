@@ -36,7 +36,7 @@ Other agents that read Agent Skills folders can use the `skills/agents-memory*/`
 | Path | What it is |
 |------|------------|
 | `skills/agents-memory/` | The entry skill: standing and core rules, routing to the others, and test cases in `evals/` |
-| `skills/agents-memory-{subject}/` | One skill per subject: scope, layout, frontmatter, writing-format, templates, maintenance, bootstrap, verification |
+| `skills/{subject}/` | One skill per subject: scope, layout, frontmatter, writing-format, templates, maintenance, bootstrap, verification |
 | `.claude-plugin/` | Plugin and marketplace manifests |
 | `hooks/` | The SessionStart and UserPromptSubmit hooks that keep the skills always on |
 | `scripts/validate.sh` | Checks the manifests, the skill and the agent docs |

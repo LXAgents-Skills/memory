@@ -1,5 +1,5 @@
 ---
-name: agents-memory-verification
+name: verification
 description: The verification checklist and the prohibited list for agent docs. Use this skill before reporting complete any task that created or changed an AGENTS.md or .agents/ file, and at the end of every bootstrap or audit run, even when the user never mentions agent docs.
 ---
 

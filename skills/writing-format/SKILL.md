@@ -1,5 +1,5 @@
 ---
-name: agents-memory-writing-format
+name: writing-format
 description: The Markdown syntax for agent files - wikilinks, block IDs, embeds, callouts, tags, diagrams, tables - kept readable as raw text. Use this skill whenever you write or edit the body of an AGENTS.md or .agents/ file, even when the user never mentions agent docs.
 ---
 

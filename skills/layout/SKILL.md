@@ -1,5 +1,5 @@
 ---
-name: agents-memory-layout
+name: layout
 description: Where every agent file goes: the .agents/ directory layout, reserved and domain folders, subfolder and file-naming rules, and which single file owns each kind of information. Use this skill whenever you create, move, rename, or place an AGENTS.md or .agents/ file, or decide where a fact belongs, even when the user never mentions agent docs.
 ---
 
@@ -70,7 +70,7 @@ Subfolders are allowed at any depth in domain folders (`.agents/{folder}/{folder
 
 - Use lowercase kebab-case: `request-lifecycle.md`, `run-unit-tests.md`.
 - Use the `.md` extension.
-- **File names must be unique across all of `.agents/`**, at every depth and in every folder, because internal links resolve by file name (Section 5.2 of the `agents-memory-writing-format` skill). `SKILL.md` is the one exception: a repository skill is identified by its folder name, which is unique in `.agents/skills/`, and is linked by relative path. If two files would share a name, make the names more specific (`api-error-handling.md` and `worker-error-handling.md`, not two `error-handling.md` files).
+- **File names must be unique across all of `.agents/`**, at every depth and in every folder, because internal links resolve by file name (Section 5.2 of the `writing-format` skill). `SKILL.md` is the one exception: a repository skill is identified by its folder name, which is unique in `.agents/skills/`, and is linked by relative path. If two files would share a name, make the names more specific (`api-error-handling.md` and `worker-error-handling.md`, not two `error-handling.md` files).
 - Name files after their single responsibility, not after a vague category (`database-migrations.md`, not `misc.md` or `notes.md`).
 - History entries: `{YYYY-MM-DD}-{slug}.md`, stored in `.agents/history/{YYYY}/{MM}/`.
 - Decision records: `{NNNN}-{slug}.md` with a zero-padded sequence number (`0001-use-postgresql.md`), stored in `.agents/decisions/`.
