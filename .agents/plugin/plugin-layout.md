@@ -25,7 +25,8 @@ The repository root is a Claude Code plugin root and a marketplace root at the s
 | `.claude-plugin/marketplace.json` | Marketplace `lxagents-memory` with one entry whose `source` is `./` |
 | `skills/` | Default skills folder; holds `agents-memory/` and the eight `agents-memory-{subject}/` skills |
 | `hooks/hooks.json` | Hook configuration, loaded by default |
-| `hooks/session-start.md` | Text the SessionStart hook prints into context |
+| `hooks/session-start.md` | Text the SessionStart hook prints into context: every skill with its trigger |
+| `hooks/every-prompt.md` | One line the UserPromptSubmit hook prints before every user message |
 
 ## Rules and Invariants
 
