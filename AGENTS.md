@@ -11,9 +11,9 @@ updated: 2026-12-04
 > [!info] Audience
 > This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
-This repository is `LXAgents-Skills/memory`. Its product is the `agents-memory` skill, shipped as the Claude Code plugin `lxagents-memory`, which is also its own marketplace. The skill is language- and framework-agnostic and tells agents how to keep `AGENTS.md` and `.agents/**` current in any repository.
+This repository is `LXAgents-Skills/memory`. Its product is the `agents-memory` skill set (nine skills, one subject each, entered through `agents-memory`), shipped as the Claude Code plugin `lxagents-memory`, which is also its own marketplace. The skills are language- and framework-agnostic and tells agents how to keep `AGENTS.md` and `.agents/**` current in any repository.
 
-The content of `skills/agents-memory/` is the source of truth for agent-doc conventions across the LXAgents-Skills organization. When another repository disagrees with it, the other repository changes.
+The content of `skills/agents-memory*/` is the source of truth for agent-doc conventions across the LXAgents-Skills organization. When another repository disagrees with it, the other repository changes.
 
 ## Tech Stack
 
@@ -24,7 +24,8 @@ The content of `skills/agents-memory/` is the source of truth for agent-doc conv
 
 | Path | Purpose |
 |------|---------|
-| `skills/agents-memory/` | The skill: `SKILL.md`, `references/`, `evals/` |
+| `skills/agents-memory/` | The entry skill: standing and core rules, routing, `evals/` |
+| `skills/agents-memory-{subject}/` | One skill per subject; some carry `references/` |
 | `.claude-plugin/` | `plugin.json` and `marketplace.json` |
 | `hooks/` | SessionStart hook that makes the skill always-on |
 | `scripts/validate.sh` | Validates manifests, skills, and agent docs |
@@ -32,7 +33,7 @@ The content of `skills/agents-memory/` is the source of truth for agent-doc conv
 
 ## Documentation
 
-- [Agents Memory Skill Structure](.agents/plugin/agents-memory-skill.md): layout of `skills/agents-memory/` and the rules for editing it
+- [Agents Memory Skill Structure](.agents/plugin/agents-memory-skill.md): the nine skills, which sections each owns, and the rules for editing them
 - [Plugin Layout](.agents/plugin/plugin-layout.md): manifests, hooks, and what must not be added
 
 ## Working Rules

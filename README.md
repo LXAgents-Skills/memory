@@ -29,13 +29,14 @@ claude --plugin-dir ./memory
 Once installed, the plugin loads its skill in every session through a SessionStart hook.
 You do not need to call it.
 
-Other agents that read Agent Skills folders can use `skills/agents-memory/` directly.
+Other agents that read Agent Skills folders can use the `skills/agents-memory*/` folders directly.
 
 ## What is in this repository
 
 | Path | What it is |
 |------|------------|
-| `skills/agents-memory/` | The skill: `SKILL.md`, its `references/` and test cases in `evals/` |
+| `skills/agents-memory/` | The entry skill: standing and core rules, routing to the others, and test cases in `evals/` |
+| `skills/agents-memory-{subject}/` | One skill per subject: scope, layout, frontmatter, writing-format, templates, maintenance, bootstrap, verification |
 | `.claude-plugin/` | Plugin and marketplace manifests |
 | `hooks/` | The SessionStart hook that keeps the skill always on |
 | `scripts/validate.sh` | Checks the manifests, the skill and the agent docs |

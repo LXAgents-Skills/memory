@@ -27,3 +27,9 @@ The owner found `skills/agents-memory/SKILL.md` (455 lines, plus 650 lines of re
 ### Task 1 — plan/agents-memory-split
 
 Record written; open-work item added.
+
+### Task 2 — refactor/agents-memory-split
+
+- `agents-memory` keeps Sections 0 and 2 and the evals, and gains a routing table. Sections move as written to `agents-memory-scope` (1), `agents-memory-layout` (3, 7), `agents-memory-frontmatter` (4), `agents-memory-writing-format` (5, with `references/writing-format.md`), `agents-memory-templates` (6, with `references/file-templates.md`), `agents-memory-maintenance` (9), `agents-memory-bootstrap` (8, 10, with `references/content-discovery.md`), and `agents-memory-verification` (11, 12).
+- A reference to a section in another skill now names that skill. Each description carries its own always-on trigger.
+- [[agents-memory-skill]], [[plugin-layout]], `AGENTS.md`, `README.md`, and [[project-status]] describe nine skills.
