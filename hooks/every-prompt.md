@@ -1,0 +1,1 @@
+lxagents-memory: before acting on this message, if it touches a repository, apply agents-memory and agents-memory-scope; if it changes the repository, follow agents-memory-maintenance (with layout, frontmatter, writing-format, and templates for any agent file) and run agents-memory-verification before reporting done.

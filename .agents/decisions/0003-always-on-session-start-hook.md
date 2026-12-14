@@ -33,3 +33,7 @@ The `Working Rules` section that the skill puts into every repository's `AGENTS.
 ## Evidence
 
 - `hooks/hooks.json`, `hooks/session-start.md`
+
+## Update 2026-12-14
+
+The skill became nine skills ([[agents-memory-skill]]). `hooks/session-start.md` now names each skill with its trigger, and a UserPromptSubmit hook prints `hooks/every-prompt.md` before every user message, so the reminder reaches each task, not only the start of the session. Both remain reminders the model reads; they do not load a skill by themselves.

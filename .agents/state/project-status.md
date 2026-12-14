@@ -14,7 +14,7 @@ updated: 2026-12-14
 ## Implemented Capabilities
 
 - Agents-memory skill set, nine skills: complete, see [[agents-memory-skill]]
-- Always-on SessionStart hook: complete, see [[plugin-layout]]
+- Always-on SessionStart and UserPromptSubmit hooks: complete, see [[plugin-layout]]
 - Validation script: complete, see [Validate the Plugin](../skills/validate-plugin/SKILL.md)
 
 ## Build and Test Health
