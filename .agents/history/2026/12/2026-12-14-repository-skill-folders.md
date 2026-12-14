@@ -19,9 +19,9 @@ The owner asked that every repository's `.agents/skills/` hold real skill folder
 
 | # | Task | Branch | PR |
 |---|------|--------|----|
-| 1 | Task record | `plan/skill-order-and-repo-skills` | |
-| 2 | Update agents-memory and convert this repository's skills | `refactor/agents-skills` | |
-| 3 | Release | `release/0.1.1` | |
+| 1 | Task record | `plan/skill-order-and-repo-skills` | #4 |
+| 2 | Update agents-memory and convert this repository's skills | `refactor/agents-skills` | #5 |
+| 3 | Release | `release/0.1.1` | #6 |
 
 ### Task 1 — plan/skill-order-and-repo-skills
 
@@ -31,3 +31,7 @@ Record written; open-work item added.
 
 - `agents-memory`: repository skills are `.agents/skills/{skill-name}/SKILL.md`, one procedure each, flat, only for procedures that cannot run in another repository, read only when named; the skill shape points to the `repository-skills` skill. `SKILL.md` is exempt from unique file names and uses skill frontmatter; repository skills are linked by relative path. Templates 6.1, 6.3, 6.7 and the verification checklist updated; one eval grader path updated.
 - This repository: `.agents/skills/{group}/{name}.md` moved to `.agents/skills/{name}/SKILL.md` for `maintain-agent-docs`, `validate-plugin`, `cut-a-release`; links updated; `scripts/validate.sh` exempts `SKILL.md`.
+
+### Task 3 — release/0.1.1
+
+- `version` 0.1.1; `wiki/logs/0/1/1/CHANGELOG.md`; open-work item removed; [[project-status]] updated.
