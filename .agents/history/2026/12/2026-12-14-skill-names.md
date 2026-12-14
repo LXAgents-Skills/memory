@@ -20,9 +20,9 @@ The owner saw the skills listed as `lxagents-memory:agents-memory-scope` and so 
 
 | # | Task | Branch | PR |
 |---|------|--------|----|
-| 1 | Task record | `release/0.1.3` | |
-| 2 | Rename the eight subject skills | `release/0.1.3` | |
-| 3 | Release | `release/0.1.3` | |
+| 1 | Task record | `release/0.1.3` | #11 |
+| 2 | Rename the eight subject skills | `release/0.1.3` | #11 |
+| 3 | Release | `release/0.1.3` | #11 |
 
 ### Task 1 — record
 
@@ -32,3 +32,8 @@ Record written; open-work item added.
 
 - `skills/agents-memory-{subject}/` moved to `skills/{subject}/` for scope, layout, frontmatter, writing-format, templates, maintenance, bootstrap, and verification; each `name` matches.
 - Every reference outside history and release notes uses the new names: skills, hooks, `AGENTS.md`, `README.md`, [[agents-memory-skill]] (which now states the naming rule), and [[plugin-layout]].
+
+### Task 3 — release
+
+- `plugin.json` version `0.1.3`; release notes in `wiki/logs/0/1/3/CHANGELOG.md`.
+- Open-work item removed; [[project-status]] updated.
