@@ -38,14 +38,14 @@ The content of `skills/agents-memory/` is the source of truth for agent-doc conv
 ## Working Rules
 
 - Before starting a task, read Project Status and Open Work.
-- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).
 - Never write the content of MCP servers, plugins, or external skills into this repository. This repository's own skill is the only exception, because it is the product.
 
 ## Skills
 
-- [Validate the Plugin](.agents/skills/plugin/validate-plugin.md): check manifests, skills, and agent docs before committing
-- [Cut a Release](.agents/skills/release/cut-a-release.md): ship a new plugin version as the last task of a chain
-- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): how this repository's agent docs are organized and kept current
+- [Validate the Plugin](.agents/skills/validate-plugin/SKILL.md): check manifests, skills, and agent docs before committing
+- [Cut a Release](.agents/skills/cut-a-release/SKILL.md): ship a new plugin version as the last task of a chain
+- [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): how this repository's agent docs are organized and kept current
 
 ## State and History
 

@@ -26,3 +26,8 @@ The owner asked that every repository's `.agents/skills/` hold real skill folder
 ### Task 1 — plan/skill-order-and-repo-skills
 
 Record written; open-work item added.
+
+### Task 2 — refactor/agents-skills
+
+- `agents-memory`: repository skills are `.agents/skills/{skill-name}/SKILL.md`, one procedure each, flat, only for procedures that cannot run in another repository, read only when named; the skill shape points to the `repository-skills` skill. `SKILL.md` is exempt from unique file names and uses skill frontmatter; repository skills are linked by relative path. Templates 6.1, 6.3, 6.7 and the verification checklist updated; one eval grader path updated.
+- This repository: `.agents/skills/{group}/{name}.md` moved to `.agents/skills/{name}/SKILL.md` for `maintain-agent-docs`, `validate-plugin`, `cut-a-release`; links updated; `scripts/validate.sh` exempts `SKILL.md`.
