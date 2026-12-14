@@ -37,4 +37,4 @@ The repository root is a Claude Code plugin root and a marketplace root at the s
 ## Related
 
 - [[agents-memory-skill|Agents Memory Skill Structure]]
-- [[validate-plugin|Validate the Plugin]]
+- [Validate the Plugin](../skills/validate-plugin/SKILL.md)

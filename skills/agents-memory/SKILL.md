@@ -52,8 +52,8 @@ Why: some of that content is private and must not be published with the reposito
 
 What this means in practice:
 
-- `.agents/skills/` holds procedures for **this repository only**, written from this repository's own evidence (Section 2, rule 6). It never holds a copy of an external skill, plugin command, or MCP tool.
-- `.agents/skills/agent-docs/maintain-agent-docs.md` (Section 6.7) states this repository's own conventions briefly. It does not reproduce this instruction.
+- `.agents/skills/` holds procedures for **this repository only**, one skill folder each at `.agents/skills/{skill-name}/SKILL.md`, written from this repository's own evidence (Section 2, rule 6). A procedure that could run unchanged in another repository does not belong there. It never holds a copy of an external skill, plugin command, or MCP tool.
+- `.agents/skills/maintain-agent-docs/SKILL.md` (Section 6.7) states this repository's own conventions briefly. It does not reproduce this instruction.
 - Do not record an external MCP server, plugin, or skill's instructions, prompts, tool lists, or configuration as repository facts. If the repository's own code integrates with an external service, document that integration at the contract level only (Section 1.2), from the repository's own files.
 - Do not add MCP, plugin, or skill registration files or settings to a repository unless the user explicitly asks for that change in that repository.
 - **The one exception:** when the repository you are working in is itself the source of an MCP server, plugin, or skill (its product is that content), editing that content is the task. Its own `AGENTS.md` and `.agents/**` still describe only its structure and workflows, never the content of other MCP servers, plugins, or skills.
@@ -120,7 +120,7 @@ When one task changes several repositories:
 3. **Evidence-based content only:** Every statement must be verifiable from the repository itself (source files, configuration, manifests, scripts, lockfiles, CI definitions, existing docs, version control history) or from work you actually performed in the current task. Never invent commands, file paths, environment variables, versions, owners, or dates. If something cannot be determined, leave it out rather than guessing.
 4. **Summary-only entry point:** `AGENTS.md` is a concise overview and index: what the repository is, its key architectural boundaries, a short repository map, and navigation links to detailed docs, skills, state, and history. Do not put deep implementation details, long examples, or full procedures in `AGENTS.md`.
 5. **Detailed sub-docs:** All detailed instructions, rules, and domain specifics go in `.agents/{folder}/{file-name}.md`, nested in subfolders where useful (`.agents/{folder}/{folder}/{file-name}.md`, and deeper if needed). Folders mirror the repository's structure or its logical domains.
-6. **Per-repository skills:** Repository-specific workflows, tasks, and procedures go in `.agents/skills/{folder}/{file-name}.md`, nested in subfolders where useful (`.agents/skills/{folder}/{folder}/{file-name}.md`, and deeper if needed). They are written from this repository's evidence, never copied from an external skill (Section 0.2).
+6. **Per-repository skills:** Repository-specific procedures are real skill folders, one procedure each, at `.agents/skills/{skill-name}/SKILL.md`, with no group folders in between. The skill shape (frontmatter, sections, how they are named and loaded) is the `repository-skills` skill's (plugin `lxagents-shared-instruction`); the minimum is in Section 6.3. They are read only when `AGENTS.md`, another agent doc, or the user names them, and are never registered with a client. They are written from this repository's evidence, never copied from an external skill (Section 0.2).
 7. **Repository state and history:** The current state of the repository goes in `.agents/state/`. The chronological record of changes goes in `.agents/history/`. Significant technical decisions go in `.agents/decisions/`. These are maintained continuously (Section 9).
 8. **Single Responsibility Principle (SRP):** Every file (`AGENTS.md`, every doc, every skill, every state file, every history entry, every decision record) covers exactly one clearly defined concern, module, skill, snapshot, change set, or decision. If a file starts covering two concerns, split it.
 9. **No duplication:** State each fact, rule, command, or explanation once, in the single file that owns it. Everywhere else, link to that file. `AGENTS.md` summarizes and links. It does not repeat detail. State files describe the present and never narrate the past. History entries describe what changed and never claim to be the current state.
@@ -144,11 +144,10 @@ AGENTS.md                                  # Entry point: summary and index only
 │   ├── {file-name}.md
 │   └── {sub-folder}/                      # Optional nesting, any depth when justified
 │       └── {file-name}.md
-├── skills/                                # Repository-specific procedures
-│   └── {folder}/
-│       ├── {file-name}.md
-│       └── {sub-folder}/
-│           └── {file-name}.md
+├── skills/                                # Repository-specific procedures, one folder each
+│   └── {skill-name}/
+│       ├── SKILL.md
+│       └── references/                    # Optional: long material SKILL.md points to
 ├── state/                                 # Current snapshot of the repository
 │   ├── project-status.md
 │   ├── open-work.md
@@ -172,7 +171,7 @@ These folder names have fixed meanings directly under `.agents/`. Do not use the
 
 | Folder | Responsibility |
 |--------|----------------|
-| `skills/` | Step-by-step repository procedures (how to do a task here). |
+| `skills/` | Step-by-step repository procedures (how to do a task here), one `{skill-name}/SKILL.md` folder each. |
 | `state/` | The current state of the repository, overwritten as it changes. |
 | `history/` | Append-only record of change sets, grouped by year and month. |
 | `decisions/` | One record per significant technical decision. |
@@ -184,9 +183,9 @@ All other folders under `.agents/` are domain folders. Name them after the repos
 
 ### 3.4 Subfolder rules
 
-Subfolders are allowed at any depth (`.agents/{folder}/{folder}/.../{file-name}.md` and `.agents/skills/{folder}/{folder}/.../{file-name}.md`) so files can be grouped and no folder gets crowded. Apply these rules:
+Subfolders are allowed at any depth in domain folders (`.agents/{folder}/{folder}/.../{file-name}.md`) so files can be grouped and no folder gets crowded. `.agents/skills/` is the exception: it holds skill folders only, one level deep. Apply these rules:
 
-- **When to create a subfolder:** when a folder would hold more than about 7–10 files, or when three or more files in a folder share a clear sub-domain (for example, `.agents/backend/api/`, `.agents/backend/jobs/`, `.agents/skills/database/migrations/`).
+- **When to create a subfolder:** when a folder would hold more than about 7–10 files, or when three or more files in a folder share a clear sub-domain (for example, `.agents/backend/api/`, `.agents/backend/jobs/`).
 - **When not to:** do not create a subfolder for a single file unless the sub-domain clearly exists in the repository and will grow. Do not nest just for symmetry.
 - **Depth:** prefer the shallowest structure that keeps folders readable. Going beyond 3–4 levels must be justified by the repository's own structure (for example, a deep monorepo).
 - **Mirror the repository:** when a subfolder corresponds to a real directory or package, use the same name.
@@ -197,7 +196,7 @@ Subfolders are allowed at any depth (`.agents/{folder}/{folder}/.../{file-name}.
 
 - Use lowercase kebab-case: `request-lifecycle.md`, `run-unit-tests.md`.
 - Use the `.md` extension.
-- **File names must be unique across all of `.agents/`**, at every depth and in every folder, because internal links resolve by file name (Section 5.2). If two files would share a name, make the names more specific (`api-error-handling.md` and `worker-error-handling.md`, not two `error-handling.md` files).
+- **File names must be unique across all of `.agents/`**, at every depth and in every folder, because internal links resolve by file name (Section 5.2). `SKILL.md` is the one exception: a repository skill is identified by its folder name, which is unique in `.agents/skills/`, and is linked by relative path. If two files would share a name, make the names more specific (`api-error-handling.md` and `worker-error-handling.md`, not two `error-handling.md` files).
 - Name files after their single responsibility, not after a vague category (`database-migrations.md`, not `misc.md` or `notes.md`).
 - History entries: `{YYYY-MM-DD}-{slug}.md`, stored in `.agents/history/{YYYY}/{MM}/`.
 - Decision records: `{NNNN}-{slug}.md` with a zero-padded sequence number (`0001-use-postgresql.md`), stored in `.agents/decisions/`.
@@ -209,7 +208,7 @@ Subfolders are allowed at any depth (`.agents/{folder}/{folder}/.../{file-name}.
 
 ### 4.1 Required keys
 
-Every agent file (`AGENTS.md`, every `.agents/**/*.md`) and every skill file (`.agents/skills/**/*.md`) **must** begin with YAML frontmatter. The first two keys are required, in this order and format:
+Every agent file (`AGENTS.md`, every `.agents/**/*.md`) **must** begin with YAML frontmatter. A repository skill's `SKILL.md` uses skill frontmatter instead (Section 6.3): `name` is its folder name, and `tags` and `updated` go under `metadata`. Every other file's first two keys are required, in this order and format:
 
 ```yaml
 ---
@@ -275,7 +274,7 @@ Agent files use standard Markdown (CommonMark and GitHub Flavored Markdown) plus
 
 - Start the body with one `# H1` matching `name`, then a one- or two-sentence summary.
 - Put every path, command, environment variable, and config key in inline code.
-- Inside `.agents/`, link with wikilinks by file name only: `[[run-unit-tests]]`, never `[[skills/testing/run-unit-tests.md]]` and never by `name` or alias. `AGENTS.md` uses relative Markdown links instead.
+- Inside `.agents/`, link with wikilinks by file name only: `[[project-status]]`, never by path, `name`, or alias. A repository skill is linked by relative path instead, because every one is `SKILL.md`: `[Run Unit Tests](../skills/run-unit-tests/SKILL.md)`. `AGENTS.md` uses relative Markdown links.
 - Escape wikilink pipes inside tables: `[[file-name\|Text]]`.
 - Never put essential information only in a comment, embed, highlight, or diagram.
 
@@ -285,7 +284,7 @@ Agent files use standard Markdown (CommonMark and GitHub Flavored Markdown) plus
 
 Starting structures for `AGENTS.md` (6.1), domain docs (6.2), skills (6.3), state files (6.4), history entries and the history index (6.5), decisions and the decisions index (6.6), and the maintenance skill (6.7) are in **[references/file-templates.md](references/file-templates.md)**. Read it before creating any of those files. Omit sections that do not apply, and add sections only when they serve the file's single responsibility.
 
-Always create `.agents/skills/agent-docs/maintain-agent-docs.md` (Section 6.7). It states this repository's own conventions briefly, so future agents can maintain the docs. It must not copy this instruction (Section 0.2).
+Always create `.agents/skills/maintain-agent-docs/SKILL.md` (Section 6.7). It states this repository's own conventions briefly, so future agents can maintain the docs. It must not copy this instruction (Section 0.2).
 
 ---
 
@@ -298,13 +297,13 @@ Use this table to choose the single owning file for any piece of information:
 | What the repository is, top-level map, links | `AGENTS.md` |
 | How a module or domain works, its rules and boundaries | `.agents/{domain}/.../{file}.md` |
 | System-wide architecture and how domains connect | `.agents/architecture/{file}.md` (or the repository's equivalent folder) |
-| How to perform a task step by step | `.agents/skills/{folder}/.../{file}.md` |
+| How to perform a task step by step, in this repository only | `.agents/skills/{skill-name}/SKILL.md` |
 | What is true right now (capabilities, health, versions) | `.agents/state/project-status.md` |
 | What is unfinished or planned | `.agents/state/open-work.md` |
 | What is broken or limited | `.agents/state/known-issues.md` |
 | What changed, when, and why | `.agents/history/{YYYY}/{MM}/{file}.md` |
 | Why an important technical choice was made | `.agents/decisions/{NNNN}-{slug}.md` |
-| How agent docs are organized and maintained here | `.agents/skills/agent-docs/maintain-agent-docs.md` |
+| How agent docs are organized and maintained here | `.agents/skills/maintain-agent-docs/SKILL.md` |
 | Instructions from an MCP server, plugin, or external skill | Nowhere in the repository (Section 0.2) |
 
 If information seems to belong in two places, put it in the more specific owner and link to it from the other.
@@ -364,7 +363,7 @@ Update the affected files as soon as a change makes them inaccurate:
 1. **Inspect:** Examine the repository structure and evidence sources (Section 8), the existing `AGENTS.md` if present, existing `.agents/` docs, existing `.agents/skills/` files, and existing `.agents/state/`, `.agents/history/`, and `.agents/decisions/` files.
 2. **Map responsibilities:** Identify the distinct domains and modules, the repository-specific workflows, the current state facts, and the decisions with evidence. Assign each to exactly one target file (Section 7), choosing folder and subfolder placement (Section 3) and unique file names. Check the plan for overlap before writing anything.
 3. **Domain docs:** For each `.agents/{folder}/.../{file-name}.md`, create it if missing, update it if it exists but does not comply or is inaccurate, or leave it untouched if it complies.
-4. **Skills:** For each `.agents/skills/{folder}/.../{file-name}.md`, apply the same create, update, or leave rule. Always make sure `.agents/skills/agent-docs/maintain-agent-docs.md` exists and is accurate (Section 6.7).
+4. **Skills:** For each `.agents/skills/{skill-name}/SKILL.md`, apply the same create, update, or leave rule. Convert any `.agents/skills/{folder}/{file-name}.md` left from the older layout to `.agents/skills/{file-name}/SKILL.md`, updating every link. Always make sure `.agents/skills/maintain-agent-docs/SKILL.md` exists and is accurate (Section 6.7).
 5. **State:** Create or update `project-status.md`, `open-work.md`, and `known-issues.md` from current evidence. Run the repository's build or test commands if it is safe and practical to do so, and record the results with today's date. Otherwise record "not run".
 6. **Decisions:** Create records only for decisions with clear evidence, plus `decisions-index.md`. If none are evidenced, create only the index with a line stating that no decisions are recorded yet.
 7. **History:**
@@ -390,8 +389,8 @@ Before finishing any task, confirm every item for each file you created or chang
 
 **Structure and naming**
 - [ ] `AGENTS.md` is at the repository root. Every other agent file is under `.agents/`.
-- [ ] Every file is at `.agents/{folder}/.../{file-name}.md` or `.agents/skills/{folder}/.../{file-name}.md`, using reserved folders only for their reserved purpose.
-- [ ] File names are lowercase kebab-case and **unique across all of `.agents/`**.
+- [ ] Every file is at `.agents/{folder}/.../{file-name}.md` or `.agents/skills/{skill-name}/SKILL.md` (plus that skill's own `references/` or `scripts/`), using reserved folders only for their reserved purpose.
+- [ ] File names are lowercase kebab-case and **unique across all of `.agents/`**, except `SKILL.md`.
 - [ ] No folder is overcrowded (more than about 10 files) without a reason, and no subfolder exists without justification.
 - [ ] History entries are in `.agents/history/{YYYY}/{MM}/` and named `{YYYY-MM-DD}-{slug}.md`. Decisions are named `{NNNN}-{slug}.md`.
 

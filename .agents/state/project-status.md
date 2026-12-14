@@ -15,7 +15,7 @@ updated: 2026-12-04
 
 - Agents-memory skill: complete, see [[agents-memory-skill]]
 - Always-on SessionStart hook: complete, see [[plugin-layout]]
-- Validation script: complete, see [[validate-plugin]]
+- Validation script: complete, see [Validate the Plugin](../skills/validate-plugin/SKILL.md)
 
 ## Build and Test Health
 

@@ -57,7 +57,7 @@ updated: {YYYY-MM-DD}
 
 ## Skills
 
-- [{Skill Title}](.agents/skills/{folder}/{file-name}.md): {when to use it}
+- [{Skill Title}](.agents/skills/{skill-name}/SKILL.md): {when to use it}
 
 ## State and History
 
@@ -70,7 +70,7 @@ updated: {YYYY-MM-DD}
 ## Working Rules
 
 - Before starting a task, read Project Status and Open Work.
-- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).
 - Never write the content of MCP servers, plugins, or external skills into this repository.
 ```
 
@@ -128,18 +128,17 @@ updated: {YYYY-MM-DD}
 - [[{other-file}|{Other Title}]]: {why it is related}
 ```
 
-## 6.3 Skill: `.agents/skills/{folder}/.../{file-name}.md`
+## 6.3 Skill: `.agents/skills/{skill-name}/SKILL.md`
+
+The full shape is the `repository-skills` skill's (plugin `lxagents-shared-instruction`); read it when it is installed. This template is the minimum.
 
 ````markdown
 ---
-name: {Skill Title, e.g., Create a Database Migration}
-description: {What the procedure accomplishes and when to use it.}
-tags:
-  - agents/skill
-  - area/{area}
-related:
-  - "[[{related-doc}]]"
-updated: {YYYY-MM-DD}
+name: {skill-name, the folder name, e.g., create-database-migration}
+description: {What the procedure accomplishes in this repository}. Use it only when {who or what names it}.
+metadata:
+  tags: agents/skill area/{area}
+  updated: "{YYYY-MM-DD}"
 ---
 
 # {Skill Title}
@@ -173,10 +172,10 @@ updated: {YYYY-MM-DD}
 
 ## Related
 
-- [[{doc-or-skill}|{Title}]]
+- [[{doc}|{Title}]], or [{Skill Title}](../{other-skill}/SKILL.md) for another repository skill
 ````
 
-Skill rules: every command must exist in the repository (scripts, Makefile targets, CI steps, documented CLI usage) or be the standard invocation of a tool the repository actually uses. Never invent flags or scripts. A skill describes one procedure. Split multi-workflow skills. A repository skill is never a copy of an external skill, plugin command, or MCP tool (Section 0.2).
+Skill rules: every command must exist in the repository (scripts, Makefile targets, CI steps, documented CLI usage) or be the standard invocation of a tool the repository actually uses. Never invent flags or scripts. A skill describes one procedure, in one folder, and only a procedure that cannot run unchanged in another repository. Split multi-workflow skills. A repository skill is never a copy of an external skill, plugin command, or MCP tool (Section 0.2).
 
 ## 6.4 State files: `.agents/state/`
 
@@ -366,7 +365,7 @@ related:
 
 Decision rules: record a decision only when it is evidenced in the repository (an existing architecture document, a commit, a code comment, a clear structural choice) or made during the current task. To change a decision, write a new record and set the old one's `status` to `superseded`, with a link to the new record. Number records sequentially and never reuse a number.
 
-## 6.7 The maintenance skill: `.agents/skills/agent-docs/maintain-agent-docs.md`
+## 6.7 The maintenance skill: `.agents/skills/maintain-agent-docs/SKILL.md`
 
 Always create this skill. It is the single authoritative place inside the repository that tells future agents how this repository's agent docs are organized and kept current, so they can maintain them without this instruction. It must contain only this repository's conventions, stated briefly:
 

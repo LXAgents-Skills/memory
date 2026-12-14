@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-tally/.agents/skills/agent-docs/maintain-agent-docs.md exists
+tally/.agents/skills/maintain-agent-docs/SKILL.md exists
