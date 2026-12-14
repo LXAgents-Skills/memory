@@ -1,0 +1,29 @@
+---
+name: 2026-12-14 Agents Memory Split
+description: Task record for splitting the agents-memory skill into single-subject skills, making all of them apply without being named, and releasing 0.1.2.
+tags:
+  - agents/history
+  - area/skill
+date: 2026-12-14
+related:
+  - "[[open-work]]"
+---
+
+# 2026-12-14 Agents Memory Split
+
+## Summary
+
+The owner found `skills/agents-memory/SKILL.md` (455 lines, plus 650 lines of references) covered too many subjects and asked for it to follow SRP, split into several skills, all used without being named. Text moves as written; section numbers stay, and a cross-reference to a section in another skill names that skill.
+
+## Tasks
+
+| # | Task | Branch | PR |
+|---|------|--------|----|
+| 1 | Task record | `plan/agents-memory-split` | |
+| 2 | Split agents-memory into nine skills | `refactor/agents-memory-split` | |
+| 3 | Hooks name every skill, every session and every message | `feat/memory-hooks` | |
+| 4 | Release | `release/0.1.2` | |
+
+### Task 1 — plan/agents-memory-split
+
+Record written; open-work item added.
