@@ -9,7 +9,7 @@ updated: 2026-12-14
 # Project Status
 
 > [!abstract] Snapshot
-> The `agents-memory` skill and the `lxagents-memory` plugin are released as `0.1.1`.
+> The `agents-memory` skill and the `lxagents-memory` plugin are released as `0.1.2`.
 
 ## Implemented Capabilities
 
@@ -27,8 +27,8 @@ updated: 2026-12-14
 
 ## Versions and Environment
 
-- Plugin version `0.1.1`, pinned in `.claude-plugin/plugin.json`.
+- Plugin version `0.1.2`, pinned in `.claude-plugin/plugin.json`.
 
 ## Last Change
 
-- [[2026-12-14-repository-skill-folders|2026-12-14 Repository Skill Folders]]
+- [[2026-12-14-agents-memory-split|2026-12-14 Agents Memory Split]]

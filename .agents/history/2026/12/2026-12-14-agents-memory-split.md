@@ -19,10 +19,10 @@ The owner found `skills/agents-memory/SKILL.md` (455 lines, plus 650 lines of re
 
 | # | Task | Branch | PR |
 |---|------|--------|----|
-| 1 | Task record | `plan/agents-memory-split` | |
-| 2 | Split agents-memory into nine skills | `refactor/agents-memory-split` | |
-| 3 | Hooks name every skill, every session and every message | `feat/memory-hooks` | |
-| 4 | Release | `release/0.1.2` | |
+| 1 | Task record | `plan/agents-memory-split` | #7 |
+| 2 | Split agents-memory into nine skills | `refactor/agents-memory-split` | #8 |
+| 3 | Hooks name every skill, every session and every message | `feat/memory-hooks` | #9 |
+| 4 | Release | `release/0.1.2` | #10 |
 
 ### Task 1 — plan/agents-memory-split
 
@@ -39,3 +39,8 @@ Record written; open-work item added.
 - `hooks/session-start.md` names all nine skills with their triggers.
 - New UserPromptSubmit hook printing `hooks/every-prompt.md` before every user message.
 - `README.md`, [[plugin-layout]], [[project-status]], and decision 0003 updated.
+
+### Task 4 — release/0.1.2
+
+- `plugin.json` version `0.1.2`; release notes in `wiki/logs/0/1/2/CHANGELOG.md`.
+- PR column filled; open-work item removed; [[project-status]] updated.
