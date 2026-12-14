@@ -1,0 +1,28 @@
+---
+name: 2026-12-14 Repository Skill Folders
+description: Task record for moving repository skills to .agents/skills/{skill-name}/SKILL.md in the agents-memory skill and in this repository, and releasing 0.1.1.
+tags:
+  - agents/history
+  - area/plugin
+date: 2026-12-14
+related:
+  - "[[open-work]]"
+---
+
+# 2026-12-14 Repository Skill Folders
+
+## Summary
+
+The owner asked that every repository's `.agents/skills/` hold real skill folders, specific to that repository and read only when named, defined in the `lxagents-shared-instruction` plugin as its `repository-skills` skill (6.0.9). The `agents-memory` skill described `.agents/skills/{folder}/{file-name}.md`, so it changes to the new layout and points to `repository-skills` for the skill shape. Part of a coordinated change with `shared-instruction`, `agentic`, `security`, `template`, and `local`.
+
+## Tasks
+
+| # | Task | Branch | PR |
+|---|------|--------|----|
+| 1 | Task record | `plan/skill-order-and-repo-skills` | |
+| 2 | Update agents-memory and convert this repository's skills | `refactor/agents-skills` | |
+| 3 | Release | `release/0.1.1` | |
+
+### Task 1 — plan/skill-order-and-repo-skills
+
+Record written; open-work item added.
