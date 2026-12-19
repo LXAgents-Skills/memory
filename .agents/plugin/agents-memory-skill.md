@@ -39,7 +39,7 @@ The product of this repository is the `agents-memory` skill set: nine skills, on
 - Only `skills/auto/SKILL.md` lists skills together; `scripts/validate.sh` fails when another skill names a skill.
 - Every description carries an always-on trigger ("even when the user never mentions agent docs"), so each skill applies without being named. It stays under 1024 characters.
 - The content stays language- and framework-agnostic. Examples may name languages, but no rule may depend on one.
-- Sections 0.1 (always maintain agent docs) and 0.2 (never write MCP, plugin, or skill content into a repository) are standing rules in the entry skill. Do not weaken them.
+- Sections 0.1 (always maintain agent docs) and 0.2 (never write MCP, plugin, or skill content into a repository) are standing rules in `agents-memory`. Do not weaken them.
 
 ## Related
 
