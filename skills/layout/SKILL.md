@@ -5,7 +5,7 @@ description: Where every agent file goes: the .agents/ directory layout, reserve
 
 # Agents Memory: Directory Layout
 
-Part of the `agents-memory` skill set: the `agents-memory` skill holds the standing rules and the core rules, and routes to this skill. "This repository" means the single repository whose `AGENTS.md` and `.agents/` you are writing; with several in scope, apply every rule to each one separately.
+"This repository" means the single repository whose `AGENTS.md` and `.agents/` you are writing; with several in scope, apply every rule to each one separately.
 
 ## 3. Directory Layout
 
@@ -70,7 +70,7 @@ Subfolders are allowed at any depth in domain folders (`.agents/{folder}/{folder
 
 - Use lowercase kebab-case: `request-lifecycle.md`, `run-unit-tests.md`.
 - Use the `.md` extension.
-- **File names must be unique across all of `.agents/`**, at every depth and in every folder, because internal links resolve by file name (Section 5.2 of the `writing-format` skill). `SKILL.md` is the one exception: a repository skill is identified by its folder name, which is unique in `.agents/skills/`, and is linked by relative path. If two files would share a name, make the names more specific (`api-error-handling.md` and `worker-error-handling.md`, not two `error-handling.md` files).
+- **File names must be unique across all of `.agents/`**, at every depth and in every folder, because internal links resolve by file name. `SKILL.md` is the one exception: a repository skill is identified by its folder name, which is unique in `.agents/skills/`, and is linked by relative path. If two files would share a name, make the names more specific (`api-error-handling.md` and `worker-error-handling.md`, not two `error-handling.md` files).
 - Name files after their single responsibility, not after a vague category (`database-migrations.md`, not `misc.md` or `notes.md`).
 - History entries: `{YYYY-MM-DD}-{slug}.md`, stored in `.agents/history/{YYYY}/{MM}/`.
 - Decision records: `{NNNN}-{slug}.md` with a zero-padded sequence number (`0001-use-postgresql.md`), stored in `.agents/decisions/`.
@@ -94,6 +94,6 @@ Use this table to choose the single owning file for any piece of information:
 | What changed, when, and why | `.agents/history/{YYYY}/{MM}/{file}.md` |
 | Why an important technical choice was made | `.agents/decisions/{NNNN}-{slug}.md` |
 | How agent docs are organized and maintained here | `.agents/skills/maintain-agent-docs/SKILL.md` |
-| Instructions from an MCP server, plugin, or external skill | Nowhere in the repository (Section 0.2 of the `agents-memory` skill) |
+| Instructions from an MCP server, plugin, or external skill | Nowhere in the repository |
 
 If information seems to belong in two places, put it in the more specific owner and link to it from the other.

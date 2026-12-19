@@ -5,13 +5,13 @@ description: The YAML frontmatter every AGENTS.md and .agents/ file starts with:
 
 # Agents Memory: Frontmatter
 
-Part of the `agents-memory` skill set: the `agents-memory` skill holds the standing rules and the core rules, and routes to this skill. "This repository" means the single repository whose `AGENTS.md` and `.agents/` you are writing; with several in scope, apply every rule to each one separately.
+"This repository" means the single repository whose `AGENTS.md` and `.agents/` you are writing; with several in scope, apply every rule to each one separately.
 
 ## 4. Required Frontmatter
 
 ### 4.1 Required keys
 
-Every agent file (`AGENTS.md`, every `.agents/**/*.md`) **must** begin with YAML frontmatter. A repository skill's `SKILL.md` uses skill frontmatter instead (Section 6.3 of the `templates` skill): `name` is its folder name, and `tags` and `updated` go under `metadata`. Every other file's first two keys are required, in this order and format:
+Every agent file (`AGENTS.md`, every `.agents/**/*.md`) **must** begin with YAML frontmatter. A repository skill's `SKILL.md` uses skill frontmatter instead: `name` is its folder name, and `tags` and `updated` go under `metadata`. Every other file's first two keys are required, in this order and format:
 
 ```yaml
 ---

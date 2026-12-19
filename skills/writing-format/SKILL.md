@@ -5,7 +5,7 @@ description: The Markdown syntax for agent files - wikilinks, block IDs, embeds,
 
 # Agents Memory: Writing Format
 
-Part of the `agents-memory` skill set: the `agents-memory` skill holds the standing rules and the core rules, and routes to this skill. "This repository" means the single repository whose `AGENTS.md` and `.agents/` you are writing; with several in scope, apply every rule to each one separately.
+"This repository" means the single repository whose `AGENTS.md` and `.agents/` you are writing; with several in scope, apply every rule to each one separately.
 
 ## 5. Writing Format: Markdown Syntax for Agent Files
 
