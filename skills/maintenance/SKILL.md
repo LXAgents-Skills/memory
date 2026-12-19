@@ -5,19 +5,19 @@ description: What every task that changes a repository does to its agent docs: r
 
 # Agents Memory: Maintenance During Every Task
 
-Part of the `agents-memory` skill set: the `agents-memory` skill holds the standing rules and the core rules, and routes to this skill. "This repository" means the single repository whose `AGENTS.md` and `.agents/` you are writing; with several in scope, apply every rule to each one separately.
+"This repository" means the single repository whose `AGENTS.md` and `.agents/` you are writing; with several in scope, apply every rule to each one separately.
 
 ## 9. Continuous Maintenance During Every Task (Repository State and History)
 
-Whenever you work in a repository, keep its `.agents/**` current as part of the task, not as an afterthought (Section 0.1 of the `agents-memory` skill). When the task touches several repositories, follow 9.1 to 9.3 separately in each repository you change (see Section 1.3 of the `scope` skill).
+Whenever you work in a repository, keep its `.agents/**` current as part of the task, not as an afterthought. When the task touches several repositories, follow 9.1 to 9.3 separately in each repository you change.
 
 ### 9.1 At the start of a task
 
-1. Identify the repositories in scope (Section 1.1 of the `scope` skill). Then, for each repository you will change, do the following steps.
+1. Identify the repositories in scope. Then, for each repository you will change, do the following steps.
 2. Read `AGENTS.md`.
 3. Read `.agents/state/project-status.md`, `.agents/state/open-work.md`, and `.agents/state/known-issues.md`.
 4. Read the domain docs and skills that cover the area you will change. Find them through `AGENTS.md`, through `related` links, or by searching `source-paths` for the paths you will touch.
-5. If `AGENTS.md` or `.agents/` does not exist, run the full Execution Workflow (Section 10 of the `bootstrap` skill) first, or alongside the task if the task is small.
+5. If `AGENTS.md` or `.agents/` does not exist, create them from the repository's evidence first (`AGENTS.md`, then `.agents/` state, history, decisions, and the maintenance skill), or alongside the task if the task is small.
 
 ### 9.2 While working
 
@@ -39,9 +39,9 @@ Update the affected files as soon as a change makes them inaccurate:
 
 ### 9.3 At the end of a task (required before reporting completion)
 
-1. Write a history entry in `.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md` describing the change set (Section 6.5 of the `templates` skill). Skip this only if the task changed nothing in the repository.
+1. Write a history entry in `.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md` describing the change set. Skip this only if the task changed nothing in the repository.
 2. Add the entry to the top of `.agents/history/history-index.md`.
 3. Update `.agents/state/project-status.md`: the snapshot, capabilities, health, and the Last Change link.
 4. Update the `updated` date on every file whose content you changed or re-verified.
-5. Run the Verification Checklist (Section 11 of the `verification` skill) on every file you created or changed.
+5. Check every file you created or changed: frontmatter valid, links resolve, no secrets, no external MCP, plugin, or skill content, and every statement evidenced in the repository.
 6. If several repositories changed, repeat steps 1 to 5 in each one, so that every changed repository has its own history entry and updated state.

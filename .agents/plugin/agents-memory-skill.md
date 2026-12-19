@@ -14,13 +14,14 @@ updated: 2026-12-14
 
 # Agents Memory Skill Structure
 
-The product of this repository is the `agents-memory` skill set: one entry skill and eight subject skills, one folder each under `skills/`. The section numbers of the original single instruction are kept inside the skills.
+The product of this repository is the `agents-memory` skill set: nine skills, one folder each under `skills/`, plus the `auto` index. The section numbers of the original single instruction are kept inside the skills.
 
 ## Structure
 
 | Path | Sections | Role |
 |------|----------|------|
-| `skills/agents-memory/` | 0, 2 | Entry: standing rules, core rules, routing table to the others; `evals/` |
+| `skills/auto/` | none | Index of every skill: title, id, description, trigger, untrigger; printed at session start |
+| `skills/agents-memory/` | 0, 2 | Standing rules and core rules; `evals/` |
 | `skills/scope/` | 1 | Repositories in scope and isolation |
 | `skills/layout/` | 3, 7 | Directory layout, naming, what belongs where |
 | `skills/frontmatter/` | 4 | Frontmatter |
@@ -32,12 +33,13 @@ The product of this repository is the `agents-memory` skill set: one entry skill
 
 ## Rules and Invariants
 
-- Each subject skill is named for its subject alone (`scope`, not `agents-memory-scope`): the plugin prefix `lxagents-memory:` is the namespace, as in `lxagents-shared-instruction`. The entry skill keeps the name `agents-memory`, because other plugins name it.
-- One subject per skill. A new subject gets a new `{subject}` skill and a row in the entry skill's routing table and in the hooks.
-- Section numbers are stable. A reference to a section in another skill names that skill: "Section 6.7 of the `templates` skill". ^section-numbers
+- Each subject skill is named for its subject alone (`scope`, not `agents-memory-scope`): the plugin prefix `lxagents-memory:` is the namespace, as in `lxagents-shared-instruction`.
+- One subject per skill. A new subject gets a new `{subject}` skill and an entry in `skills/auto/SKILL.md`.
+- Section numbers are stable inside a skill. A skill never names another skill or a section of one: it states the fact. ^section-numbers
+- Only `skills/auto/SKILL.md` lists skills together; `scripts/validate.sh` fails when another skill names a skill.
 - Every description carries an always-on trigger ("even when the user never mentions agent docs"), so each skill applies without being named. It stays under 1024 characters.
 - The content stays language- and framework-agnostic. Examples may name languages, but no rule may depend on one.
-- Sections 0.1 (always maintain agent docs) and 0.2 (never write MCP, plugin, or skill content into a repository) are standing rules in the entry skill. Do not weaken them.
+- Sections 0.1 (always maintain agent docs) and 0.2 (never write MCP, plugin, or skill content into a repository) are standing rules in `agents-memory`. Do not weaken them.
 
 ## Related
 

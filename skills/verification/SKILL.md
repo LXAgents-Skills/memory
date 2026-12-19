@@ -5,7 +5,7 @@ description: The verification checklist and the prohibited list for agent docs. 
 
 # Agents Memory: Verification
 
-Part of the `agents-memory` skill set: the `agents-memory` skill holds the standing rules and the core rules, and routes to this skill. "This repository" means the single repository whose `AGENTS.md` and `.agents/` you are writing; with several in scope, apply every rule to each one separately.
+"This repository" means the single repository whose `AGENTS.md` and `.agents/` you are writing; with several in scope, apply every rule to each one separately.
 
 ## 11. Verification Checklist
 
@@ -16,7 +16,7 @@ Before finishing any task, confirm every item for each file you created or chang
 - [ ] No content, links, or history about one repository appear in another repository's agent docs. Integrations are described only at the contract level.
 - [ ] No `AGENTS.md` or `.agents/` was created in a workspace folder that is not a repository, or inside a package of a monorepo.
 - [ ] All content is written for AI agents: precise, instruction-oriented, with no human onboarding prose. `AGENTS.md` and the maintenance skill both state this audience.
-- [ ] No content from an MCP server, plugin, or external skill was written into the repository (Section 0.2 of the `agents-memory` skill).
+- [ ] No content from an MCP server, plugin, or external skill was written into the repository.
 
 **Structure and naming**
 - [ ] `AGENTS.md` is at the repository root. Every other agent file is under `.agents/`.

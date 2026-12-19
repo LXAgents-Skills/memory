@@ -26,7 +26,7 @@ git clone https://github.com/LXAgents-Skills/memory
 claude --plugin-dir ./memory
 ```
 
-Once installed, the plugin applies its nine skills in every session without being named: a SessionStart hook lists each skill with its trigger, and a UserPromptSubmit hook repeats the short version before every message.
+Once installed, the plugin applies its nine skills in every session without being named: a SessionStart hook prints the `auto` index of every skill with its trigger and untrigger, and a UserPromptSubmit hook repeats the short version before every message.
 You do not need to call it.
 
 Other agents that read Agent Skills folders can use the `skills/agents-memory*/` folders directly.
@@ -35,7 +35,7 @@ Other agents that read Agent Skills folders can use the `skills/agents-memory*/`
 
 | Path | What it is |
 |------|------------|
-| `skills/agents-memory/` | The entry skill: standing and core rules, routing to the others, and test cases in `evals/` |
+| `skills/agents-memory/` | Standing and core rules, and test cases in `evals/`; `skills/auto/` indexes every skill |
 | `skills/{subject}/` | One skill per subject: scope, layout, frontmatter, writing-format, templates, maintenance, bootstrap, verification |
 | `.claude-plugin/` | Plugin and marketplace manifests |
 | `hooks/` | The SessionStart and UserPromptSubmit hooks that keep the skills always on |
